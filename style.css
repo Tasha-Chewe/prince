@@ -1,0 +1,94 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f5f7fa;
+  color: #1f2933;
+  line-height: 1.7;
+}
+
+/* Header */
+.header {
+  position: relative;
+  background-color: #0a2540;
+  color: #ffffff;
+  padding: 90px 20px;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* subtle light overlay */
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12),
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.header h1 {
+  font-size: clamp(2.6rem, 5vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.subtitle {
+  margin-top: 14px;
+  font-size: 1.15rem;
+  opacity: 0.85;
+}
+
+/* Sections */
+.section {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 35px 30px;
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+}
+
+/* Section titles */
+.section h2 {
+  margin-bottom: 18px;
+  color: #0a2540;
+  font-size: 1.6rem;
+  border-bottom: 2px solid rgba(10, 37, 64, 0.25);
+  padding-bottom: 8px;
+}
+
+/* Text */
+.section p,
+.section ul {
+  margin-top: 14px;
+  font-size: 1.05rem;
+}
+
+/* Lists */
+.section ul {
+  padding-left: 10px;
+}
+
+.section ul li {
+  margin-left: 20px;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 30px 20px;
+  background-color: #0a2540;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 80px;
+  font-size: 0.95rem;
+}

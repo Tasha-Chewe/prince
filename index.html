@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Portfolio</title>
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f5f7fa;
+    color: #1f2933;
+    line-height: 1.7;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  /* ================= BANNER ================= */
+  .banner {
+    background-color: #0a2540;
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    border-radius: 0 0 14px 14px;
+  }
+
+  .banner h1 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 700;
+  }
+
+  .theme-toggle {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    padding: 10px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.3s;
+  }
+
+  .theme-toggle:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 12px #4facfe, 0 0 25px #4facfe55;
+  }
+
+  /* ================= SIDE TAB ================= */
+  .side-tab {
+    position: fixed;
+    top: 120px;
+    left: 0;
+    width: 50px;
+    background-color: #0a2540;
+    border-radius: 0 8px 8px 0;
+    box-shadow: 2px 2px 12px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0;
+    z-index: 1000;
+  }
+
+  .side-tab a {
+    background-color: #4facfe;
+    margin: 10px 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    color: white;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.3s;
+  }
+
+  .side-tab a:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 12px #4facfe, 0 0 25px #4facfe55;
+  }
+
+  .side-tab span {
+    color: white;
+    font-size: 12px;
+    margin-top: 4px;
+    display: block;
+    text-align: center;
+  }
+
+  /* ================= HEADER CONTROLS ================= */
+  .header-controls {
+    max-width: 1200px;
+    margin: 20px auto 50px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+    text-align: center;
+  }
+
+  /* ================= PROFILE UPLOAD ================= */
+  .profile-label {
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 240px;
+    height: 240px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .profile-label:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 50px rgba(79, 172, 254, 0.5);
+  }
+
+  #profile-upload { display: none; }
+
+  .profile-pic {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(79, 172, 254, 0.85);
+    box-shadow: 0 0 30px rgba(79, 172, 254, 0.5);
+    z-index: 1;
+  }
+
+  .header-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    opacity: 0.85;
+  }
+
+  .header-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .header-btn {
+    background: rgba(10,37,64,0.7);
+    color: #ffffff;
+    padding: 12px 26px;
+    border-radius: 999px;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s, box-shadow 0.3s;
+  }
+
+  .header-btn:hover {
+    background: #4facfe;
+    color: #0a2540;
+    box-shadow: 0 0 15px #4facfe, 0 0 30px #4facfe55;
+  }
+
+  /* ================= SECTIONS ================= */
+  .section {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 36px 32px;
+    background-color: white;
+    border-radius: 14px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+  }
+
+  .section h2 {
+    margin-bottom: 16px;
+    color: #0a2540;
+    border-bottom: 2px solid rgba(10, 37, 64, 0.25);
+    padding-bottom: 8px;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 28px 20px;
+    background-color: #0a2540;
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 70px;
+    border-radius: 14px 14px 0 0;
+  }
+
+  /* ================= DARK THEME ================= */
+  body.dark {
+    background-color: #0b1220;
+    color: #e5e7eb;
+  }
+  body.dark .section {
+    background-color: #111827;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- BANNER -->
+<div class="banner">
+  <h1>PRINCE CHEWE – Profile</h1>
+  <button class="theme-toggle" id="themeToggle">🌙</button>
+</div>
+
+<!-- SIDE TAB -->
+<div class="side-tab">
+  <a href="https://www.instagram.com" target="_blank">📸</a><span>Instagram</span>
+  <a href="https://discord.com" target="_blank">💬</a><span>Discord</span>
+  <a href="https://www.linkedin.com" target="_blank">💼</a><span>LinkedIn</span>
+</div>
+
+<!-- HEADER CONTROLS -->
+<div class="header-controls">
+  <label class="profile-label">
+    <img src="" alt="Profile" class="profile-pic" id="profilePreview">
+    <input type="file" id="profile-upload" accept="image/*">
+  </label>
+
+  <div class="header-main">
+    <p class="subtitle">[Engineer]</p>
+    <div class="header-buttons">
+      <button class="header-btn">About</button>
+      <button class="header-btn">Research Output</button>
+      <button class="header-btn">Research Activities</button>
+      <button class="header-btn">Personal Activities</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT (unchanged) -->
+<section class="section">
+  <h2>Professional Summary</h2>
+  <ul>
+    <li>I am a 24-year-old engineer with years of experience in photography.</li>
+    <li>Passionate about research and professional growth.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Research Work</h2>
+  <ul>
+    <li>Published papers on financial markets.</li>
+    <li>Research methodologies in engineering and data analysis.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Mentoring & Advisory</h2>
+  <ul>
+    <li>Mentored junior engineers and students.</li>
+    <li>Advisory roles in community projects.</li>
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Additional Professional Engagements</h2>
+  <ul>
+    <li>Workshops, speaking engagements, collaborations.</li>
+    <li>Personal projects in photography and research.</li>
+  </ul>
+</section>
+
+<footer class="footer">
+  © 2026 Jett Square Zambia Limited
+</footer>
+
+<script>
+  // Profile image preview
+  const upload = document.getElementById("profile-upload");
+  const preview = document.getElementById("profilePreview");
+  upload.addEventListener("change", () => {
+    const file = upload.files[0];
+    if (file) preview.src = URL.createObjectURL(file);
+  });
+
+  // Theme toggle
+  const toggle = document.getElementById("themeToggle");
+  toggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    toggle.textContent =
+      document.body.classList.contains("dark") ? "☀️" : "🌙";
+  });
+</script>
+
+</body>
+</html>
+
+
+
