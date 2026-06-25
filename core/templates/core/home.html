@@ -1,0 +1,987 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Palmerston Global Markets | Trade. Analyse. Build.{% endblock %}
+
+{% block extra_head %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── TOKENS ── */
+  :root {
+    --navy:      #0a0f1e;
+    --navy-mid:  #0f1729;
+    --navy-soft: #1a2540;
+    --gold:      #c9a84c;
+    --gold-light:#e8c97a;
+    --gold-dim:  rgba(201,168,76,0.15);
+    --slate:     #94a3b8;
+    --white:     #f8fafc;
+    --off:       #f1f5f9;
+    --border:    rgba(201,168,76,0.2);
+
+    --display: 'Syne', sans-serif;
+    --body:    'Inter', sans-serif;
+    --mono:    'JetBrains Mono', monospace;
+
+    --radius: 1rem;
+    --transition: 220ms ease;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--body);
+    background: var(--white);
+    color: var(--navy);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ── NAV ── */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 5%;
+    background: rgba(10,15,30,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    transition: background var(--transition);
+  }
+
+  .nav__logo {
+    font-family: var(--display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.02em;
+  }
+
+  .nav__logo span { color: var(--gold); }
+
+  .nav__links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav__links a {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--slate);
+    transition: color var(--transition);
+  }
+
+  .nav__links a:hover { color: var(--white); }
+
+  .nav__cta {
+    padding: 0.6rem 1.4rem;
+    background: var(--gold);
+    color: var(--navy) !important;
+    border-radius: 0.6rem;
+    font-weight: 700 !important;
+    font-size: 0.85rem !important;
+    transition: background var(--transition), transform var(--transition) !important;
+  }
+
+  .nav__cta:hover {
+    background: var(--gold-light) !important;
+    transform: translateY(-1px);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background:
+      linear-gradient(135deg, rgba(10,15,30,0.92) 0%, rgba(15,23,41,0.78) 60%, rgba(10,15,30,0.95) 100%),
+      url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1600&q=80') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 8rem 5% 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 120px;
+    background: linear-gradient(to bottom, transparent, var(--white));
+    z-index: 1;
+  }
+
+  .hero__grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+  }
+
+  .hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero__eyebrow::before {
+    content: '';
+    display: block;
+    width: 2rem;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero__headline {
+    font-family: var(--display);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--white);
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero__headline em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .hero__sub {
+    font-size: 1.1rem;
+    color: var(--slate);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    padding: 0.85rem 2rem;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    border-radius: 0.7rem;
+    border: none;
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    box-shadow: 0 4px 20px rgba(201,168,76,0.35);
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201,168,76,0.45);
+  }
+
+  .btn-ghost {
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: var(--white);
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: 0.7rem;
+    border: 1px solid rgba(248,250,252,0.25);
+    cursor: pointer;
+    transition: border-color var(--transition), background var(--transition);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--gold);
+    background: var(--gold-dim);
+    color: var(--gold);
+  }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--navy);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 0.7rem 0;
+    overflow: hidden;
+  }
+
+  .ticker__track {
+    display: flex;
+    gap: 3rem;
+    animation: ticker-scroll 28s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+  }
+
+  .ticker__item {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--slate);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .ticker__item .up   { color: #22c55e; }
+  .ticker__item .down { color: #ef4444; }
+
+  @keyframes ticker-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION BASICS ── */
+  .section { padding: 5rem 5%; }
+  .section--dark { background: var(--navy); color: var(--white); }
+  .section--off  { background: var(--off); }
+
+  .section__eyebrow {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .section__title {
+    font-family: var(--display);
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .section__subtitle {
+    font-size: 1rem;
+    color: var(--slate);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  .section--dark .section__subtitle { color: #94a3b8; }
+
+  /* ── ABOUT ── */
+  .about__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+
+  .about__image-wrap {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    background: var(--navy-soft);
+  }
+
+  .about__image-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    pointer-events: none;
+  }
+
+  .about__image-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+
+  .about__accent {
+    position: absolute;
+    top: -1rem; right: -1rem;
+    width: 6rem; height: 6rem;
+    border-radius: 50%;
+    background: var(--gold-dim);
+    border: 1px solid var(--border);
+    z-index: -1;
+  }
+
+  .about__body p {
+    color: #475569;
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+  }
+
+  .about__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+  }
+
+  .about__pill {
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    background: var(--gold-dim);
+    border: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── SERVICES ── */
+  .services__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .service-card {
+    background: var(--navy-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity var(--transition);
+  }
+
+  .service-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+  }
+
+  .service-card:hover::before { opacity: 1; }
+
+  .service-card__num {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: 1.25rem;
+  }
+
+  .service-card__icon {
+    width: 2.8rem; height: 2.8rem;
+    border-radius: 0.75rem;
+    background: var(--gold-dim);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+    font-size: 1.2rem;
+  }
+
+  .service-card__title {
+    font-family: var(--display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+  }
+
+  .service-card__desc {
+    font-size: 0.875rem;
+    color: var(--slate);
+    line-height: 1.7;
+  }
+
+  /* ── STATS ── */
+  .stats__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2px;
+    margin-top: 3rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .stat-cell {
+    padding: 2.5rem 2rem;
+    background: var(--navy-soft);
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .stat-cell:last-child { border-right: none; }
+
+  .stat-cell__num {
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-cell__label {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--slate);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .stat-cell__desc {
+    font-size: 0.82rem;
+    color: #64748b;
+    margin-top: 0.4rem;
+    line-height: 1.5;
+  }
+
+  /* ── INSIGHTS ── */
+  .insights__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .insight-card {
+    border-radius: var(--radius);
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    background: var(--white);
+    transition: box-shadow var(--transition), transform var(--transition);
+  }
+
+  .insight-card:hover {
+    box-shadow: 0 12px 32px rgba(10,15,30,0.1);
+    transform: translateY(-3px);
+  }
+
+  .insight-card__img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    background: var(--navy-soft);
+  }
+
+  .insight-card__body {
+    padding: 1.5rem;
+  }
+
+  .insight-card__tag {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .insight-card__title {
+    font-family: var(--display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.4;
+    margin-bottom: 0.5rem;
+  }
+
+  .insight-card__date {
+    font-size: 0.78rem;
+    color: var(--slate);
+  }
+
+  /* ── WHY US ── */
+  .why__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .why-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .why-item__icon {
+    width: 3rem; height: 3rem;
+    border-radius: 0.9rem;
+    background: var(--gold-dim);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+  }
+
+  .why-item__title {
+    font-family: var(--display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .why-item__desc {
+    font-size: 0.875rem;
+    color: #64748b;
+    line-height: 1.7;
+  }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    background: var(--navy);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 5rem 5%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-banner__title {
+    font-family: var(--display);
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.025em;
+    margin-bottom: 1rem;
+  }
+
+  .cta-banner__sub {
+    font-size: 1rem;
+    color: var(--slate);
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--navy-mid);
+    border-top: 1px solid var(--border);
+    padding: 4rem 5% 2rem;
+  }
+
+  .footer__grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .footer__brand-name {
+    font-family: var(--display);
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+
+  .footer__brand-name span { color: var(--gold); }
+
+  .footer__tagline {
+    font-size: 0.85rem;
+    color: var(--slate);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+    max-width: 240px;
+  }
+
+  .footer__contact {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--slate);
+    line-height: 2;
+  }
+
+  .footer__heading {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .footer__links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .footer__links a {
+    font-size: 0.875rem;
+    color: var(--slate);
+    transition: color var(--transition);
+  }
+
+  .footer__links a:hover { color: var(--gold); }
+
+  .footer__bottom {
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer__copy {
+    font-size: 0.78rem;
+    color: #475569;
+  }
+
+  .footer__legal {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .footer__legal a {
+    font-size: 0.78rem;
+    color: #475569;
+    transition: color var(--transition);
+  }
+
+  .footer__legal a:hover { color: var(--gold); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .about__grid { grid-template-columns: 1fr; }
+    .footer__grid { grid-template-columns: 1fr 1fr; }
+    .stat-cell { border-right: none; border-bottom: 1px solid var(--border); }
+    .stat-cell:last-child { border-bottom: none; }
+  }
+
+  @media (max-width: 640px) {
+    .nav__links { display: none; }
+    .footer__grid { grid-template-columns: 1fr; }
+    .hero { padding: 7rem 5% 4rem; }
+    .stats__grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="/" class="nav__logo">PSGM<span>.</span></a>
+  <ul class="nav__links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#insights">Insights</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav__cta">Contact added here later</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__grid-overlay"></div>
+  <div class="hero__content">
+    <div class="hero__eyebrow">Palmerston Global Markets · Zambia</div>
+    <h1 class="hero__headline">
+      Master the Markets.<br>
+      <em>Build Your Edge.</em>
+    </h1>
+    <p class="hero__sub">
+      We teach real traders, power market analytics, and develop the financial technology that keeps institutions competitive. From your first trade to your first system — PSGM is where it starts.
+    </p>
+    <div class="hero__actions">
+      <a href="#services" class="btn-primary">Explore Our Services</a>
+      <a href="#about" class="btn-ghost">Learn About Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET TICKER -->
+<div class="ticker">
+  <div class="ticker__track">
+    <span class="ticker__item">EURUSD <span class="up">1.0842 ▲ +0.12%</span></span>
+    <span class="ticker__item">GBPUSD <span class="up">1.2715 ▲ +0.08%</span></span>
+    <span class="ticker__item">USDJPY <span class="down">154.32 ▼ -0.21%</span></span>
+    <span class="ticker__item">GOLD <span class="up">2,341.50 ▲ +0.44%</span></span>
+    <span class="ticker__item">BTCUSD <span class="up">67,820 ▲ +1.2%</span></span>
+    <span class="ticker__item">USDZMW <span class="down">27.14 ▼ -0.09%</span></span>
+    <span class="ticker__item">S&amp;P 500 <span class="up">5,204 ▲ +0.31%</span></span>
+    <span class="ticker__item">CRUDE OIL <span class="down">82.40 ▼ -0.55%</span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker__item">EURUSD <span class="up">1.0842 ▲ +0.12%</span></span>
+    <span class="ticker__item">GBPUSD <span class="up">1.2715 ▲ +0.08%</span></span>
+    <span class="ticker__item">USDJPY <span class="down">154.32 ▼ -0.21%</span></span>
+    <span class="ticker__item">GOLD <span class="up">2,341.50 ▲ +0.44%</span></span>
+    <span class="ticker__item">BTCUSD <span class="up">67,820 ▲ +1.2%</span></span>
+    <span class="ticker__item">USDZMW <span class="down">27.14 ▼ -0.09%</span></span>
+    <span class="ticker__item">S&amp;P 500 <span class="up">5,204 ▲ +0.31%</span></span>
+    <span class="ticker__item">CRUDE OIL <span class="down">82.40 ▼ -0.55%</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="about__grid">
+    <div class="about__image-wrap">
+      <img src="https://images.unsplash.com/photo-1642790551116-18e4f99fa6ba?w=800&q=80" alt="Trading desk at PSGM">
+      <div class="about__accent"></div>
+    </div>
+    <div class="about__body">
+      <div class="section__eyebrow">About Us</div>
+      <h2 class="section__title">Committed to Building Informed Traders & Smarter Markets</h2>
+      <p>Palmerston Global Markets is a Zambia-based financial markets firm operating at the intersection of trading education, analytics intelligence, and fintech development.</p>
+      <p>We equip individuals and institutions with the knowledge, tools, and technology to navigate global financial markets with confidence — from forex and commodities to equities and digital assets.</p>
+      <div class="about__pills">
+        <span class="about__pill">Forex Markets</span>
+        <span class="about__pill">Commodities</span>
+        <span class="about__pill">Equities</span>
+        <span class="about__pill">Market Analytics</span>
+        <span class="about__pill">Fintech Dev</span>
+      </div>
+      <br>
+      <a href="#services" class="btn-primary" style="display:inline-block;">See Our Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section section--dark" id="services">
+  <div class="section__eyebrow">What We Do</div>
+  <h2 class="section__title" style="color:var(--white);">Comprehensive Financial Market Solutions</h2>
+  <p class="section__subtitle">From beginner traders to institutional clients — we cover every layer of the market ecosystem.</p>
+
+  <div class="services__grid">
+    <div class="service-card">
+      <div class="service-card__num">01</div>
+      <div class="service-card__icon">📈</div>
+      <div class="service-card__title">Trading Education</div>
+      <p class="service-card__desc">Structured programmes teaching technical analysis, risk management, and live market execution for all skill levels.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-card__num">02</div>
+      <div class="service-card__icon">🔬</div>
+      <div class="service-card__title">Market Analytics</div>
+      <p class="service-card__desc">Deep-dive research, real-time data interpretation, and actionable market intelligence for traders and institutions.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-card__num">03</div>
+      <div class="service-card__icon">⚙️</div>
+      <div class="service-card__title">Fintech Development</div>
+      <p class="service-card__desc">Custom financial technology solutions — trading bots, dashboards, analytics platforms, and API integrations.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-card__num">04</div>
+      <div class="service-card__icon">🎓</div>
+      <div class="service-card__title">Mentorship & Coaching</div>
+      <p class="service-card__desc">One-on-one and group sessions with experienced market professionals to sharpen your trading psychology and strategy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section section--off">
+  <div class="section__eyebrow">By the Numbers</div>
+  <h2 class="section__title">Results That Speak</h2>
+  <div class="stats__grid">
+    <div class="stat-cell">
+      <div class="stat-cell__num">500+</div>
+      <div class="stat-cell__label">Traders Trained</div>
+      <div class="stat-cell__desc">Across Zambia and the region</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-cell__num">12+</div>
+      <div class="stat-cell__label">Markets Covered</div>
+      <div class="stat-cell__desc">Forex, commodities, crypto & more</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-cell__num">94%</div>
+      <div class="stat-cell__label">Student Satisfaction</div>
+      <div class="stat-cell__desc">Based on programme feedback</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-cell__num">3+</div>
+      <div class="stat-cell__label">Years Operating</div>
+      <div class="stat-cell__desc">Growing with the African market</div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHTS -->
+<section class="section" id="insights">
+  <div class="section__eyebrow">Market Insights</div>
+  <h2 class="section__title">Latest from the Trading Floor</h2>
+  <p class="section__subtitle">Analysis, education, and perspectives from the PSGM team.</p>
+
+  <div class="insights__grid">
+    {% if insights %}
+      {% for post in insights %}
+      <a href="{{ post.url }}" class="insight-card">
+        <img class="insight-card__img" src="{{ post.image }}" alt="{{ post.title }}">
+        <div class="insight-card__body">
+          <div class="insight-card__tag">{{ post.category }}</div>
+          <div class="insight-card__title">{{ post.title }}</div>
+          <div class="insight-card__date">{{ post.date }}</div>
+        </div>
+      </a>
+      {% endfor %}
+    {% else %}
+      <a href="#" class="insight-card">
+        <img class="insight-card__img" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&q=80" alt="Forex Analysis">
+        <div class="insight-card__body">
+          <div class="insight-card__tag">Forex</div>
+          <div class="insight-card__title">Understanding Price Action: A Beginner's Guide to Reading Charts</div>
+          <div class="insight-card__date">June 2026</div>
+        </div>
+      </a>
+      <a href="#" class="insight-card">
+        <img class="insight-card__img" src="https://images.unsplash.com/photo-1642790551116-18e4f99fa6ba?w=600&q=80" alt="Risk Management">
+        <div class="insight-card__body">
+          <div class="insight-card__tag">Risk Management</div>
+          <div class="insight-card__title">Why Most Traders Blow Their Accounts — and How to Avoid It</div>
+          <div class="insight-card__date">May 2026</div>
+        </div>
+      </a>
+      <a href="#" class="insight-card">
+        <img class="insight-card__img" src="https://images.unsplash.com/photo-1535320903710-d993d3d77d29?w=600&q=80" alt="African Markets">
+        <div class="insight-card__body">
+          <div class="insight-card__tag">African Markets</div>
+          <div class="insight-card__title">The Rise of Retail Trading in Zambia: Opportunities and Risks</div>
+          <div class="insight-card__date">April 2026</div>
+        </div>
+      </a>
+    {% endif %}
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section section--off" id="why">
+  <div class="section__eyebrow">Why PSGM</div>
+  <h2 class="section__title">Your Mission is Trading. Let Us Handle the Rest.</h2>
+  <div class="why__grid">
+    <div class="why-item">
+      <div class="why-item__icon">🌍</div>
+      <div class="why-item__title">Africa-First Perspective</div>
+      <p class="why-item__desc">We understand the unique dynamics of trading from an African context — including local brokers, currency pairs, and market access challenges.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-item__icon">📊</div>
+      <div class="why-item__title">Data-Driven Approach</div>
+      <p class="why-item__desc">Every insight we share is backed by real market data and analytical frameworks — not speculation or hype.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-item__icon">🤝</div>
+      <div class="why-item__title">Community & Support</div>
+      <p class="why-item__desc">Join a growing community of traders who share ideas, strategies, and accountability — with PSGM mentors guiding the way.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-item__icon">💻</div>
+      <div class="why-item__title">Tech That Trades</div>
+      <p class="why-item__desc">We build the tools we use. Our fintech development arm creates real solutions for real trading challenges.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner" id="contact">
+  <h2 class="cta-banner__title">Ready to Start Trading Smarter?</h2>
+  <p class="cta-banner__sub">Book a free discovery call with our team and find out how PSGM can accelerate your journey in the markets.</p>
+  <a href="mailto:psgmarkets@gmail.com" class="btn-primary">contact added later</a>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__grid">
+    <div>
+      <div class="footer__brand-name">PSGM<span>.</span></div>
+      <p class="footer__tagline">Palmerston Global Markets — empowering traders and building financial technology across Zambia and beyond.</p>
+      <div class="footer__contact">
+        <div>psgmarkets@gmail.com</div>
+        <div>Kitwe, Copperbelt, Zambia</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer__heading">Company</div>
+      <ul class="footer__links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#insights">Insights</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer__heading">Services</div>
+      <ul class="footer__links">
+        <li><a href="#services">Trading Education</a></li>
+        <li><a href="#services">Market Analytics</a></li>
+        <li><a href="#services">Fintech Development</a></li>
+        <li><a href="#services">Mentorship</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer__heading">Legal</div>
+      <ul class="footer__links">
+        <li><a href="#">Terms & Conditions</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Refund Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span class="footer__copy">© 2026 Palmerston Global Markets Zambia Limited. All rights reserved.</span>
+    <ul class="footer__legal">
+      <li><a href="#">Privacy</a></li>
+      <li><a href="#">Terms</a></li>
+    </ul>
+  </div>
+</footer>
+
+{% endblock %}
